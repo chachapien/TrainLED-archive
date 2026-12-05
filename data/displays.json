@@ -581,6 +581,95 @@
                     ]
                 },
                 {
+                    "id":"211E",
+                    "name":"211系",
+                    "line":"",
+                    "color":"#008000",
+                    "image":"images/211E/type.png",
+                    "series":[
+                        {
+                            "id":"CO",
+                            "name":"0/1000/2000/3000番台",
+                            "line":"中央本線(中央東線･中央西線)･篠ノ井線･信越本線･大糸線･飯田線･富士急行線",
+                            "color":"#66ccff",
+                            "image":"images/211E/0Nagano/series.png",
+                            "categoryColors":{
+                                "列車番号表示器":"#a9a9a9",
+                                "前面":"#a9a9a9",
+                                "前面(LED)":"#ffa500",
+                                "側面":"#a9a9a9",
+                                "快速(側面)":"#ff0000",
+                                "ホリデー快速鎌倉(側面)":"#1e90ff",
+                                "しなの鉄道線(側面)":"#cc1818"
+                            },
+                            "displays":[
+                                {
+                                    "name":"444M",
+                                    "category":"列車番号表示器",
+                                    "ledsize":"確認中",
+                                    "image":"images/211E/0Nagano/444M-Number.png",
+                                    "station":"岡谷駅"
+                                },
+                                {
+                                    "name":"普通",
+                                    "category":"前面",
+                                    "image":"images/211E/0Nagano/Local-f.png",
+                                    "station":"高尾駅"
+                                },
+                                {
+                                    "name":"普通",
+                                    "category":"前面(LED)",
+                                    "ledsize":"確認中",
+                                    "image":"images/211E/0Nagano/Local-f-led.png",
+                                    "station":"岡谷駅"
+                                },
+                                {
+                                    "name":"長野",
+                                    "category":"側面",
+                                    "image":"images/211E/0Nagano/8.png",
+                                    "station":"八王子駅"
+                                },
+                                {
+                                    "name":"篠ノ井",
+                                    "category":"側面",
+                                    "image":"iamges/211E/0Nagano/9.png",
+                                    "station":"八王子駅"
+                                },
+                                {
+                                    "name":"明科",
+                                    "category":"側面",
+                                    "image":"images/211E/0Nagano/11.png",
+                                    "station":"八王子駅"
+                                },
+                                {
+                                    "name":"松本",
+                                    "category":"側面",
+                                    "image":"images/211E/0Nagano/12.png",
+                                    "station":"八王子駅"
+                                },
+                                {
+                                    "name":"塩尻",
+                                    "category":"側面",
+                                    "image":"images/211E/0Nagano/13.png",
+                                    "station":"岡谷駅"
+                                },
+                                {
+                                    "name":"富士見",
+                                    "category":"側面",
+                                    "image":"images/211E/0Nagano/18.png",
+                                    "station":"岡谷駅"
+                                },
+                                {
+                                    "name":"小淵沢",
+                                    "category":"側面",
+                                    "image":"images/211E/0Nagano/19.png",
+                                    "station":"高尾駅"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
                     "id":"701",
                     "name":"701系",
                     "line":"東北本線･常磐線･奥羽本線･津軽線･羽越本線･田沢湖線",
@@ -8481,6 +8570,59 @@
                     ]
                 },
                 {
+                    "id":"281",
+                    "name":"281系",
+                    "line":"関空特急「はるか」(琵琶湖線･京都線･大阪環状線･阪和線)",
+                    "color":"#0065A3",
+                    "image":"images/JRWest/281/series.png",
+                    "noSeriesSelect":true,
+                    "series":[
+                        {
+                            "categoryColors":{
+                                "種別･行先":"#a9a9a9",
+                                "種別":"#a9a9a9",
+                                "行先":"#ffa500"
+                            },
+                            "displays":[
+                                {
+                                    "name":"はるか　野洲",
+                                    "category":"種別･行先",
+                                    "ledsize":"行先96×32",
+                                    "image":"images/JRWest/281/Haruka-A21.png",
+                                    "station":"関西空港駅"
+                                },
+                                {
+                                    "name":"はるか　関西空港",
+                                    "category":"種別･行先",
+                                    "ledsize":"行先96×32",
+                                    "image":"images/JRWest/281/Haruka-S47.png",
+                                    "station":"京都駅"
+                                },
+                                {
+                                    "name":"はるか",
+                                    "category":"種別",
+                                    "image":"images/JRWest/281/Haruka.png",
+                                    "station":"関西空港駅"
+                                },
+                                {
+                                    "name":"野洲",
+                                    "category":"行先",
+                                    "ledsize":"96×32",
+                                    "image":"images/JRWest/281/A21.png",
+                                    "station":"関西空港駅"
+                                },
+                                {
+                                    "name":"関西空港",
+                                    "category":"行先",
+                                    "ledsize":"96×32",
+                                    "image":"images/JRWest/281/S47.png",
+                                    "station":"関西空港駅"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
                     "id":"289",
                     "name":"289系",
                     "line":"",
@@ -8796,6 +8938,31 @@
             "name":"JR四国",
             "color":"#2eb8e6",
             "types":[
+                {
+                    "id":"1500",
+                    "name":"1500形",
+                    "line":"",
+                    "color":"",
+                    "image":"images/JRShikoku/1500/series.png",
+                    "noSeriesSelect":true,
+                    "series":[
+                        {
+                            "categoryColors":{
+                                "前面":"#a9a9a9",
+                                "行先(側面)":"#a9a9a9",
+                                "ワンマン(側面)":"#e6e600"
+                            },
+                            "displays":[
+                                {
+                                    "name":"ワンマンオレンジタウン",
+                                    "category":"ワンマン(側面)",
+                                    "image":"images/JRShikoku/1500/OneManT18.png",
+                                    "station":"高松駅"
+                                }
+                            ]
+                        }
+                    ]
+                },
                 {
                     "id":"5000",
                     "name":"5000系",
