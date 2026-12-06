@@ -1,9 +1,8 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="ja">
 
 <head>
-
 <meta charset="UTF-8">
 
 <meta
@@ -35,6 +34,7 @@ body {
     justify-content: center;
     align-items: center;
     user-select: none;
+    -webkit-user-select: none;
 }
 
 #viewer-image {
@@ -43,8 +43,7 @@ body {
     width: auto;
     height: auto;
     cursor: zoom-in;
-    transition:
-        transform 0.1s ease;
+    transition: transform 0.1s ease;
     user-select: none;
     -webkit-user-drag: none;
     touch-action: none;
@@ -54,13 +53,10 @@ body {
     position: fixed;
     top: 15px;
     left: 50%;
-    transform:
-        translateX(-50%);
+    transform: translateX(-50%);
     color: white;
-    background:
-        rgba(0, 0, 0, 0.6);
-    padding:
-        8px 15px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 8px 15px;
     border-radius: 6px;
     font-size: 16px;
     z-index: 10;
@@ -72,10 +68,8 @@ body {
     bottom: 15px;
     right: 15px;
     color: white;
-    background:
-        rgba(0, 0, 0, 0.6);
-    padding:
-        6px 10px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 6px 10px;
     border-radius: 6px;
     font-size: 13px;
     z-index: 10;
@@ -86,13 +80,10 @@ body {
     position: fixed;
     bottom: 15px;
     left: 50%;
-    transform:
-        translateX(-50%);
+    transform: translateX(-50%);
     color: white;
-    background:
-        rgba(0, 0, 0, 0.6);
-    padding:
-        8px 15px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 8px 15px;
     border-radius: 6px;
     font-size: 14px;
     z-index: 10;
@@ -141,7 +132,7 @@ body {
 <div id="station"></div>
 
 <div id="help">
-    クリック：拡大・縮小　｜　長押し＋ドラッグ：画像移動　｜　ホイール：ズーム
+    タップ：拡大・縮小　｜　ドラッグ：画像移動　｜　2本指：ズーム
 </div>
 
 <script>
@@ -220,7 +211,6 @@ else {
     image.alt =
         imageName;
 
-
     if (stationName) {
 
         station.textContent =
@@ -270,6 +260,8 @@ let startY = 0;
 
 let moved = false;
 
+let suppressClick = false;
+
 
 /* ==================================================
    画像更新
@@ -290,6 +282,60 @@ function updateImage() {
 
 
 /* ==================================================
+   移動範囲制限
+   ================================================== */
+
+function limitPosition() {
+
+    const rect =
+        image.getBoundingClientRect();
+
+    const imageWidth =
+        image.offsetWidth * zoom;
+
+    const imageHeight =
+        image.offsetHeight * zoom;
+
+    const screenWidth =
+        window.innerWidth;
+
+    const screenHeight =
+        window.innerHeight;
+
+    const maxX =
+        Math.max(
+            0,
+            (imageWidth - screenWidth) / 2
+        );
+
+    const maxY =
+        Math.max(
+            0,
+            (imageHeight - screenHeight) / 2
+        );
+
+    positionX =
+        Math.min(
+            maxX,
+            Math.max(
+                -maxX,
+                positionX
+            )
+        );
+
+    positionY =
+        Math.min(
+            maxY,
+            Math.max(
+                -maxY,
+                positionY
+            )
+        );
+
+}
+
+
+/* ==================================================
    クリックズーム
    ================================================== */
 
@@ -297,9 +343,15 @@ image.addEventListener(
     "click",
     function() {
 
-        if (
-            moved
-        ) {
+        if (suppressClick) {
+
+            suppressClick = false;
+
+            return;
+
+        }
+
+        if (moved) {
 
             moved = false;
 
@@ -307,26 +359,19 @@ image.addEventListener(
 
         }
 
-
-        if (
-            zoom === 1
-        ) {
+        if (zoom === 1) {
 
             zoom = 1.5;
 
         }
 
-        else if (
-            zoom === 1.5
-        ) {
+        else if (zoom === 1.5) {
 
             zoom = 2;
 
         }
 
-        else if (
-            zoom === 2
-        ) {
+        else if (zoom === 2) {
 
             zoom = 3;
 
@@ -342,9 +387,9 @@ image.addEventListener(
 
         }
 
+        limitPosition();
 
         updateImage();
-
 
         image.style.cursor =
             zoom === 1
@@ -356,7 +401,7 @@ image.addEventListener(
 
 
 /* ==================================================
-   ドラッグ開始
+   PC：ドラッグ開始
    ================================================== */
 
 image.addEventListener(
@@ -371,11 +416,9 @@ image.addEventListener(
 
         }
 
-
         isDragging = true;
 
         moved = false;
-
 
         startX =
             event.clientX -
@@ -385,10 +428,8 @@ image.addEventListener(
             event.clientY -
             positionY;
 
-
         image.style.cursor =
             "grabbing";
-
 
         event.preventDefault();
 
@@ -397,21 +438,18 @@ image.addEventListener(
 
 
 /* ==================================================
-   ドラッグ
+   PC：ドラッグ
    ================================================== */
 
 document.addEventListener(
     "mousemove",
     function(event) {
 
-        if (
-            !isDragging
-        ) {
+        if (!isDragging) {
 
             return;
 
         }
-
 
         const newX =
             event.clientX -
@@ -421,15 +459,12 @@ document.addEventListener(
             event.clientY -
             startY;
 
-
         if (
             Math.abs(
-                newX -
-                positionX
+                newX - positionX
             ) > 3 ||
             Math.abs(
-                newY -
-                positionY
+                newY - positionY
             ) > 3
         ) {
 
@@ -437,13 +472,13 @@ document.addEventListener(
 
         }
 
-
         positionX =
             newX;
 
         positionY =
             newY;
 
+        limitPosition();
 
         updateImage();
 
@@ -452,24 +487,20 @@ document.addEventListener(
 
 
 /* ==================================================
-   ドラッグ終了
+   PC：ドラッグ終了
    ================================================== */
 
 document.addEventListener(
     "mouseup",
     function() {
 
-        if (
-            !isDragging
-        ) {
+        if (!isDragging) {
 
             return;
 
         }
 
-
         isDragging = false;
-
 
         image.style.cursor =
             zoom === 1
@@ -481,7 +512,7 @@ document.addEventListener(
 
 
 /* ==================================================
-   ホイールズーム
+   PC：ホイールズーム
    ================================================== */
 
 image.addEventListener(
@@ -490,10 +521,7 @@ image.addEventListener(
 
         event.preventDefault();
 
-
-        if (
-            event.deltaY < 0
-        ) {
+        if (event.deltaY < 0) {
 
             zoom += 0.25;
 
@@ -505,28 +533,16 @@ image.addEventListener(
 
         }
 
+        zoom =
+            Math.min(
+                5,
+                Math.max(
+                    0.5,
+                    zoom
+                )
+            );
 
-        if (
-            zoom < 0.5
-        ) {
-
-            zoom = 0.5;
-
-        }
-
-
-        if (
-            zoom > 5
-        ) {
-
-            zoom = 5;
-
-        }
-
-
-        if (
-            zoom === 1
-        ) {
+        if (zoom === 1) {
 
             positionX = 0;
 
@@ -534,9 +550,9 @@ image.addEventListener(
 
         }
 
+        limitPosition();
 
         updateImage();
-
 
         image.style.cursor =
             zoom > 1
@@ -549,8 +565,380 @@ image.addEventListener(
     }
 );
 
+
+/* ==================================================
+   スマホ：タッチ操作
+   ================================================== */
+
+let touchMode = "";
+
+let touchStartX = 0;
+
+let touchStartY = 0;
+
+let touchStartPositionX = 0;
+
+let touchStartPositionY = 0;
+
+let pinchStartDistance = 0;
+
+let pinchStartZoom = 1;
+
+let pinchCenterX = 0;
+
+let pinchCenterY = 0;
+
+
+/* ==================================================
+   2本指の距離
+   ================================================== */
+
+function getTouchDistance(
+    touch1,
+    touch2
+) {
+
+    const dx =
+        touch2.clientX -
+        touch1.clientX;
+
+    const dy =
+        touch2.clientY -
+        touch1.clientY;
+
+    return Math.sqrt(
+        dx * dx +
+        dy * dy
+    );
+
+}
+
+
+/* ==================================================
+   2本指の中心
+   ================================================== */
+
+function getTouchCenter(
+    touch1,
+    touch2
+) {
+
+    return {
+
+        x:
+            (
+                touch1.clientX +
+                touch2.clientX
+            ) / 2,
+
+        y:
+            (
+                touch1.clientY +
+                touch2.clientY
+            ) / 2
+
+    };
+
+}
+
+
+/* ==================================================
+   タッチ開始
+   ================================================== */
+
+image.addEventListener(
+    "touchstart",
+    function(event) {
+
+        suppressClick = false;
+
+        moved = false;
+
+        if (
+            event.touches.length === 1
+        ) {
+
+            touchMode =
+                "drag";
+
+            const touch =
+                event.touches[0];
+
+            touchStartX =
+                touch.clientX;
+
+            touchStartY =
+                touch.clientY;
+
+            touchStartPositionX =
+                positionX;
+
+            touchStartPositionY =
+                positionY;
+
+        }
+
+        else if (
+            event.touches.length === 2
+        ) {
+
+            touchMode =
+                "pinch";
+
+            const touch1 =
+                event.touches[0];
+
+            const touch2 =
+                event.touches[1];
+
+            pinchStartDistance =
+                getTouchDistance(
+                    touch1,
+                    touch2
+                );
+
+            pinchStartZoom =
+                zoom;
+
+            const center =
+                getTouchCenter(
+                    touch1,
+                    touch2
+                );
+
+            pinchCenterX =
+                center.x;
+
+            pinchCenterY =
+                center.y;
+
+        }
+
+        event.preventDefault();
+
+    },
+    {
+        passive: false
+    }
+);
+
+
+/* ==================================================
+   タッチ移動
+   ================================================== */
+
+image.addEventListener(
+    "touchmove",
+    function(event) {
+
+        event.preventDefault();
+
+        if (
+            event.touches.length === 1 &&
+            touchMode === "drag"
+        ) {
+
+            const touch =
+                event.touches[0];
+
+            const dx =
+                touch.clientX -
+                touchStartX;
+
+            const dy =
+                touch.clientY -
+                touchStartY;
+
+            if (
+                Math.abs(dx) > 3 ||
+                Math.abs(dy) > 3
+            ) {
+
+                moved = true;
+
+            }
+
+            positionX =
+                touchStartPositionX +
+                dx;
+
+            positionY =
+                touchStartPositionY +
+                dy;
+
+            limitPosition();
+
+            updateImage();
+
+        }
+
+        else if (
+            event.touches.length === 2
+        ) {
+
+            touchMode =
+                "pinch";
+
+            const touch1 =
+                event.touches[0];
+
+            const touch2 =
+                event.touches[1];
+
+            const currentDistance =
+                getTouchDistance(
+                    touch1,
+                    touch2
+                );
+
+            const center =
+                getTouchCenter(
+                    touch1,
+                    touch2
+                );
+
+            if (
+                pinchStartDistance > 0
+            ) {
+
+                const scale =
+                    currentDistance /
+                    pinchStartDistance;
+
+                zoom =
+                    pinchStartZoom *
+                    scale;
+
+                zoom =
+                    Math.min(
+                        5,
+                        Math.max(
+                            0.5,
+                            zoom
+                        )
+                    );
+
+                const centerDX =
+                    center.x -
+                    pinchCenterX;
+
+                const centerDY =
+                    center.y -
+                    pinchCenterY;
+
+                positionX +=
+                    centerDX;
+
+                positionY +=
+                    centerDY;
+
+                limitPosition();
+
+                updateImage();
+
+            }
+
+            moved = true;
+
+        }
+
+    },
+    {
+        passive: false
+    }
+);
+
+
+/* ==================================================
+   タッチ終了
+   ================================================== */
+
+image.addEventListener(
+    "touchend",
+    function(event) {
+
+        if (
+            event.touches.length === 1
+        ) {
+
+            touchMode =
+                "drag";
+
+            const touch =
+                event.touches[0];
+
+            touchStartX =
+                touch.clientX;
+
+            touchStartY =
+                touch.clientY;
+
+            touchStartPositionX =
+                positionX;
+
+            touchStartPositionY =
+                positionY;
+
+        }
+
+        else if (
+            event.touches.length === 0
+        ) {
+
+            touchMode =
+                "";
+
+            if (moved) {
+
+                suppressClick = true;
+
+            }
+
+            image.style.cursor =
+                zoom === 1
+                    ? "zoom-in"
+                    : "grab";
+
+        }
+
+    }
+);
+
+
+/* ==================================================
+   タッチキャンセル
+   ================================================== */
+
+image.addEventListener(
+    "touchcancel",
+    function() {
+
+        touchMode =
+            "";
+
+        suppressClick =
+            true;
+
+    }
+);
+
+
+/* ==================================================
+   画面サイズ変更
+   ================================================== */
+
+window.addEventListener(
+    "resize",
+    function() {
+
+        limitPosition();
+
+        updateImage();
+
+    }
+);
+
 </script>
 
 </body>
-
 </html>
